@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara-monium Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700;900&display=swap">
+<style>
+:root{--wine:#6B1518;--deep:#4A0D10;--cream:#F1EBD8;--blush:#E3A39C;--line:#A04A4D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--cream);font-family:'Lora',Georgia,serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+.col{max-width:430px;margin:0 auto;background:var(--wine);min-height:100vh;overflow:hidden}
+.hand{font-family:'Caveat Brush',cursive}
+.serif{font-family:'Playfair Display',Georgia,serif}
+
+/* cover */
+.cover{position:relative;width:100%;aspect-ratio:390/820}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.frame{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bow{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+.bow.b1{animation-delay:1.6s}.bow.b2{animation-delay:1.8s}.bow.b3{animation-delay:2s}.bow.b4{animation-delay:2.1s}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-25deg)}to{opacity:1;transform:none}}
+.sway{animation:sway 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center top}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.loop{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s ease-in-out .9s}
+.tail{transform-box:fill-box;transform-origin:50% 0;transition:transform .7s ease-in .8s,opacity .7s ease-in .8s}
+.ready .frame{animation:none;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-in-out}
+/* untie sequence: tug the knot, loops unwind, tails slip away, ribbon pulls free */
+.untied .sway{animation:tug .55s ease-in-out forwards}
+@keyframes tug{0%{transform:none}25%{transform:rotate(-9deg) scale(.9)}55%{transform:rotate(8deg) scale(1.1)}100%{transform:rotate(0) scale(1)}}
+.untied .loop{stroke-dashoffset:1;transition:stroke-dashoffset .7s ease-in-out .55s}
+.untied .tail.tl{transform:translate(-14px,70px) rotate(40deg);opacity:0;transition:transform .8s ease-in .6s,opacity .8s ease-in .6s}
+.untied .tail.tr{transform:translate(14px,70px) rotate(-40deg);opacity:0;transition:transform .8s ease-in .6s,opacity .8s ease-in .6s}
+.untied.ready .frame{stroke-dashoffset:1;transition:stroke-dashoffset 1.5s ease-in-out 1s}
+.cover .inner{transition:transform 1s ease-in-out 1.2s}
+.untied .inner{transform:scale(1.04)}
+.inner{position:absolute;left:17%;right:17%;top:13%;bottom:13%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.fade{opacity:0;transform:translateY(14px);animation:rise .9s ease-out forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.welcome{font-size:38px;line-height:1;animation-delay:.6s}
+h1{margin:0;font-weight:900;font-size:54px;line-height:.98;letter-spacing:.03em}
+h1 span{display:inline-block;opacity:0;transform:translateY(30px) rotate(-6deg);animation:letter .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes letter{to{opacity:1;transform:none}}
+.sub{margin-top:8px;font-size:14px;letter-spacing:.12em;line-height:1.5;animation-delay:1.7s}
+.peach{width:118px;height:118px;border-radius:50%;background-color:#7C1D20;background-image:radial-gradient(var(--blush) 1.7px,transparent 2px);background-size:7px 7px;box-shadow:inset 0 0 0 3px var(--blush);border:0;padding:0;animation:float 3.4s ease-in-out infinite alternate}
+.peach.wob{animation:wob .7s}
+@keyframes float{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@keyframes wob{0%,100%{transform:none}25%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(12deg) scale(1.05)}}
+.date{font-style:italic;font-size:22px;line-height:1.25;animation-delay:2.2s}
+.cta{border:2px solid var(--cream);background:var(--cream);color:var(--wine);font-size:16px;font-weight:600;letter-spacing:.06em;padding:14px 26px;min-height:48px;border-radius:999px;animation:rise .9s ease-out 2.4s forwards,pulse 2s ease-in-out 3.5s infinite;opacity:0;transform:translateY(14px)}
+.cta:active{transform:scale(.96)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(241,235,216,.5)}50%{box-shadow:0 0 0 12px rgba(241,235,216,0)}}
+
+/* details */
+.reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s cubic-bezier(.3,.9,.3,1)}
+.reveal.open{grid-template-rows:1fr}
+.reveal>div{overflow:hidden}
+.pad{padding:8px 24px 56px;display:flex;flex-direction:column;gap:28px;opacity:0;transform:translateY(30px);transition:opacity .7s .2s,transform .7s .2s}
+.open .pad{opacity:1;transform:none}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cd div{border:1.5px solid var(--blush);border-radius:16px;padding:12px 4px;text-align:center}
+.cd b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:34px;line-height:1}
+.cd small{display:block;font-size:12px;letter-spacing:.14em;margin-top:6px;color:var(--blush)}
+.bump{animation:bump .35s}
+@keyframes bump{50%{transform:translateY(-4px) scale(1.12)}}
+.card{background:var(--cream);color:var(--deep);border-radius:20px;padding:22px 24px}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;min-height:46px;border-radius:999px;border:1.5px solid var(--cream);background:transparent;font-size:15px;font-weight:600;transition:background .25s,color .25s}
+.tab[aria-selected=true]{background:var(--cream);color:var(--wine)}
+.panel{display:none;flex-direction:column;gap:10px;animation:rise .5s ease-out forwards}
+.panel.show{display:flex}
+.rule{border:1.5px solid var(--blush);border-radius:16px;overflow:hidden}
+.rule>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:0;text-align:left;padding:16px 18px;min-height:52px}
+.rule .t{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;line-height:1.25}
+.rule .pm{font-size:24px;line-height:1;color:var(--blush);transition:transform .3s}
+.rule.on .pm{transform:rotate(45deg)}
+.rb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.rule.on .rb{grid-template-rows:1fr}
+.rb>div{overflow:hidden}
+.rb p{margin:0;padding:0 18px 18px;font-size:16px;line-height:1.5;font-style:italic}
+.item{border-bottom:1px solid var(--line);padding-bottom:10px}
+.item b{display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:19px}
+.item span{display:block;font-size:15px;font-style:italic;margin-top:2px}
+.peek{background:transparent;border:1.5px dashed var(--blush);border-radius:16px;padding:14px 18px;min-height:48px;font-size:16px;font-weight:600;text-align:left}
+.peek.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-8px) rotate(-1deg)}40%{transform:translateX(8px) rotate(1deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.msg{font-size:26px;line-height:1.2;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s}
+.msg.show{max-height:120px;opacity:1}
+.rsvp{min-height:50px;border-radius:14px;border:1.5px solid var(--cream);background:transparent;font-size:16px;font-weight:600;transition:background .25s,color .25s}
+.rsvp[aria-pressed=true]{background:var(--cream);color:var(--wine)}
+.reply{font-size:16px;line-height:1.5;font-style:italic;min-height:1.5em}
+.conf{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.verdict{display:none;align-items:center;gap:14px}
+.verdict.show{display:flex}
+.verdict svg{width:56px;height:56px;flex:none;stroke:#E3A39C;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 20%;animation:drop .9s cubic-bezier(.3,1.7,.5,1)}
+@keyframes drop{0%{transform:translateY(-60px) rotate(0);opacity:0}60%{transform:translateY(8px) rotate(-14deg);opacity:1}100%{transform:none}}
+.rsvp.flee{transition:transform .25s ease-out}
+.rsvp.nudge{animation:nudge 1s ease-in-out 3}
+@keyframes nudge{50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(241,235,216,.25)}}
+.col.shake{animation:pshake .6s}
+@keyframes pshake{15%{transform:translateX(-10px)}30%{transform:translateX(9px)}45%{transform:translateX(-7px)}60%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+.tear{position:fixed;top:-20px;width:9px;height:13px;background:#E3A39C;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;pointer-events:none;animation:fall linear forwards;z-index:9}
+.thumb{position:fixed;top:-50px;width:28px;height:28px;pointer-events:none;animation:fall linear forwards;z-index:9;stroke:#F1EBD8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.frame{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="col" id="col">
+
+  <div class="cover" id="cover">
+    <svg viewBox="0 0 390 820" aria-hidden="true" fill="none" stroke="#F1EBD8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path class="frame" pathLength="1" d="M52,70 C140,58 250,58 338,70 C350,230 350,600 338,752 C250,764 140,764 52,752 C40,600 40,230 52,70 Z"/>
+      <g class="bow b1"><g transform="translate(195,56)"><g class="sway"><path class="loop" pathLength="1" d="M0,0 C-22,-34 -84,-40 -76,-8 C-70,14 -22,10 0,0 Z"/><path class="loop" pathLength="1" d="M0,0 C22,-34 84,-40 76,-8 C70,14 22,10 0,0 Z"/><path class="tail tl" d="M0,0 C-8,22 -18,36 -30,52"/><path class="tail tr" d="M0,0 C8,22 18,36 30,52"/></g></g></g>
+      <g class="bow b2"><g transform="translate(195,766) rotate(180)"><g class="sway"><path class="loop" pathLength="1" d="M0,0 C-22,-34 -84,-40 -76,-8 C-70,14 -22,10 0,0 Z"/><path class="loop" pathLength="1" d="M0,0 C22,-34 84,-40 76,-8 C70,14 22,10 0,0 Z"/><path class="tail tl" d="M0,0 C-8,22 -18,36 -30,52"/><path class="tail tr" d="M0,0 C8,22 18,36 30,52"/></g></g></g>
+      <g class="bow b3"><g transform="translate(46,410) rotate(-90) scale(.5)"><g class="sway"><path class="loop" pathLength="1" d="M0,0 C-22,-34 -84,-40 -76,-8 C-70,14 -22,10 0,0 Z"/><path class="loop" pathLength="1" d="M0,0 C22,-34 84,-40 76,-8 C70,14 22,10 0,0 Z"/><path class="tail tl" d="M0,0 C-8,22 -18,36 -30,52"/><path class="tail tr" d="M0,0 C8,22 18,36 30,52"/></g></g></g>
+      <g class="bow b4"><g transform="translate(344,410) rotate(90) scale(.5)"><g class="sway"><path class="loop" pathLength="1" d="M0,0 C-22,-34 -84,-40 -76,-8 C-70,14 -22,10 0,0 Z"/><path class="loop" pathLength="1" d="M0,0 C22,-34 84,-40 76,-8 C70,14 22,10 0,0 Z"/><path class="tail tl" d="M0,0 C-8,22 -18,36 -30,52"/><path class="tail tr" d="M0,0 C8,22 18,36 30,52"/></g></g></g>
+    </svg>
+    <div class="inner">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+        <div class="hand welcome fade">Welcome to</div>
+        <h1 class="serif" id="title" aria-label="SARA-MONIUM"></h1>
+        <div class="sub fade">SARA'S CHAOS PARTY.<br>BREAK THE RULES AND FACE THE SARA-NENCE.</div>
+      </div>
+      <button class="peach" id="peach" aria-label="Wiggle the peach"></button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <div class="date fade">Sunday, 6 December<br>at 1 PM</div>
+        <button class="cta" id="untie" aria-expanded="false" aria-controls="details">Untie the ribbon</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" id="details"><div><div class="pad">
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+      <div class="hand" id="cdTitle" style="font-size:30px;line-height:1">Sara-ndown to the party</div>
+      <div class="cd" style="width:100%">
+        <div><b id="d">00</b><small>DAYS</small></div>
+        <div><b id="h">00</b><small>HOURS</small></div>
+        <div><b id="m">00</b><small>MINS</small></div>
+        <div><b id="s">00</b><small>SECS</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;letter-spacing:.16em;font-weight:600">WHEN &amp; WHERE</div>
+      <div class="serif" style="font-weight:900;font-size:26px;line-height:1.15;margin:6px 0">Sunday 6 December, 1 PM</div>
+      <div style="font-size:18px;font-style:italic">Rua de Dom Pedro V 23</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-tab="rules">House Rules</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="menu">Drinks &amp; Tapas</button>
+      </div>
+
+      <div class="panel show" id="rules"></div>
+
+      <div class="panel" id="menu">
+        <div class="hand" style="font-size:30px;line-height:1">Bebidas</div>
+        <div class="item"><b>Sara-ngría</b><span>La jarra de la fiesta, bien cargada.</span></div>
+        <div class="item"><b>Tinto de Sara-no</b><span>Tinto de verano, fresquito y peligroso.</span></div>
+        <div class="item"><b>Cañas de Sara</b><span>Cerveza bien fría, sin preguntas.</span></div>
+        <div class="item"><b>Vermut con Sara</b><span>Vermut con hielo, naranja y una aceituna.</span></div>
+        <div class="item"><b>Sara-tonin Booster</b><span>Mezcla misteriosa. Nadie pregunta dos veces.</span></div>
+        <div class="hand" style="font-size:30px;line-height:1;margin-top:10px">Tapas</div>
+        <div class="item"><b>Tortilla de Sara-tatas</b><span>Con cebolla. Sí, con cebolla.</span></div>
+        <div class="item"><b>Sara-padillas</b><span>Empanadillas calentitas.</span></div>
+        <div class="item"><b>Pizza Sara-ni</b><span>Para cuando llega el hambre.</span></div>
+        <div class="item"><b>Hummus y Sara-dips</b><span>Hummus y compañía, para mojar.</span></div>
+        <div class="item"><b>Chips Sara-crujientes</b><span>Patatas fritas, siempre desaparecen.</span></div>
+        <div class="item"><b>Nachos con Saramole</b><span>Con guacamole, mejor sin doble mojada.</span></div>
+        <div class="item"><b>Jamón y Sara-fuet</b><span>Para los amantes de la charcutería.</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+      <button class="peek" id="peek">Peek at your secret mission</button>
+      <div class="hand msg" id="peekMsg">Nice try. Missions are handed out at the door. Tell no one.</div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="serif" style="font-weight:900;font-size:24px">Are you coming?</div>
+      <button class="rsvp" data-r="yes" aria-pressed="false">I'm in</button>
+      <button class="rsvp" data-r="maybe" aria-pressed="false">Maybe (chaos pending)</button>
+      <button class="rsvp" data-r="no" aria-pressed="false">Can't make it</button>
+      <div class="verdict" id="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg><div class="hand" id="verdictText" style="font-size:26px;line-height:1.15"></div></div>
+      <div class="reply" id="reply" aria-live="polite"></div>
+    </div>
+
+    <div class="hand" style="text-align:center;font-size:26px;line-height:1.2;padding-top:8px">See you Sunday. Watch your right hand.</div>
+  </div></div></div>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  // animated title letters
+  var t=$('title'),txt='SARA-MONIUM',i;
+  for(i=0;i<txt.length;i++){
+    if(txt[i]==='-'){t.appendChild(document.createTextNode('-'));t.appendChild(document.createElement('br'));continue}
+    var s=document.createElement('span');s.textContent=txt[i];s.style.animationDelay=(0.9+i*0.07)+'s';s.setAttribute('aria-hidden','true');t.appendChild(s);
+  }
+  // untie
+  var cover=$('cover'),det=$('details'),btn=$('untie'),frame=cover.querySelector('.frame'),timer;
+  frame.addEventListener('animationend',function(){cover.classList.add('ready')});
+  btn.addEventListener('click',function(){
+    clearTimeout(timer);
+    var open=!cover.classList.contains('untied');
+    if(open){
+      cover.classList.add('ready');void cover.offsetWidth;
+      cover.classList.add('untied');
+      timer=setTimeout(function(){
+        det.classList.add('open');
+        setTimeout(function(){det.scrollIntoView({behavior:'smooth',block:'start'})},300);
+      },1700);
+    }else{
+      det.classList.remove('open');
+      window.scrollTo({top:0,behavior:'smooth'});
+      timer=setTimeout(function(){cover.classList.remove('untied')},350);
+    }
+    btn.textContent=open?'Tie the ribbon back':'Untie the ribbon';
+    btn.setAttribute('aria-expanded',open);
+  });
+  // peach wiggle
+  var peach=$('peach');
+  peach.addEventListener('click',function(){peach.classList.remove('wob');void peach.offsetWidth;peach.classList.add('wob');setTimeout(function(){peach.classList.remove('wob')},750)});
+  // countdown (Sunday 6 Dec 2026, 1 PM Lisbon = 13:00 UTC in winter)
+  var target=Date.UTC(2026,11,6,13,0,0),last={};
+  function put(id,v){var e=$(id),str=String(v).padStart(2,'0');if(last[id]!==str){e.textContent=str;if(last[id]!==undefined){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}last[id]=str}}
+  function tick(){
+    var diff=target-Date.now(),x=Math.max(0,diff);
+    put('d',Math.floor(x/864e5));put('h',Math.floor(x%864e5/36e5));put('m',Math.floor(x%36e5/6e4));put('s',Math.floor(x%6e4/1e3));
+    if(diff<=0)$('cdTitle').textContent="It's happening";
+  }
+  tick();setInterval(tick,1000);
+  // rules
+  var rules=[
+    ['Your Sara-ndipitous Mission',"When you arrive, you'll get a secret mission. Complete it before the night ends."],
+    ['Sara-lence Is Golden','You may tell NO ONE your mission. That includes your partner and anyone you came with. Loose lips sink Sara-ships.'],
+    ['The Sara-cent Rule',"When you're outside, you may not use your own accent. Any other accent is allowed. Sara-ry, no exceptions."],
+    ['Right-Hand Rule',"If you're caught drinking with your right hand, you must finish your drink. Don't be Sara-ly cautious about it."],
+    ['Drinking Buddies (Sara-ptitious Duo)',"Two guests are secret drinking buddies. If you figure out who they are, they must perform a dance show to a song of Sara's choice."],
+    ['Secret Partners (Sara-crets)','Two guests are secret partners and must find each other. If you find one of them before they find each other, they take a shot.'],
+    ['The Sara-parazzi','One guest is secretly the photographer of the night. If the group votes together and exposes them, they must give a speech. Say cheese, Sara-ously.']
+  ];
+  var rp=$('rules');
+  rules.forEach(function(r,n){
+    var d=document.createElement('div');d.className='rule';
+    d.innerHTML='<button aria-expanded="false"><span class="t"></span><span class="pm" aria-hidden="true">+</span></button><div class="rb"><div><p></p></div></div>';
+    d.querySelector('.t').textContent=(n+1)+'. '+r[0];
+    d.querySelector('p').textContent=r[1];
+    var b=d.querySelector('button');
+    b.addEventListener('click',function(){
+      var on=!d.classList.contains('on');
+      rp.querySelectorAll('.rule.on').forEach(function(o){o.classList.remove('on');o.querySelector('button').setAttribute('aria-expanded','false')});
+      if(on){d.classList.add('on');b.setAttribute('aria-expanded','true')}
+    });
+    rp.appendChild(d);
+  });
+  // tabs
+  document.querySelectorAll('.tab').forEach(function(tb){
+    tb.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(o){o.setAttribute('aria-selected',o===tb)});
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('show',p.id===tb.dataset.tab)});
+    });
+  });
+  // peek
+  var pk=$('peek'),pm=$('peekMsg');
+  pk.addEventListener('click',function(){
+    pk.classList.remove('shake');void pk.offsetWidth;pk.classList.add('shake');
+    pm.classList.add('show');
+  });
+  // rsvp: yes = confetti, maybe = thumbs down, can't = peer pressure
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var THUMB='<svg class="thumb" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>';
+  function rain(kind){
+    if(calm)return;
+    var colors=['#F1EBD8','#E3A39C','#C9585C','#FFFFFF'];
+    for(var k=0;k<(kind==='conf'?48:26);k++){
+      var el;
+      if(kind==='thumb'){var w=document.createElement('div');w.innerHTML=THUMB;el=w.firstChild}
+      else{el=document.createElement('div');el.className=kind==='tear'?'tear':'conf';if(kind==='conf')el.style.background=colors[k%colors.length]}
+      el.style.left=Math.random()*96+'vw';
+      el.style.animationDuration=(kind==='tear'?2.4:1.8)+Math.random()*1.6+'s';
+      el.style.animationDelay=Math.random()*.6+'s';
+      document.body.appendChild(el);
+      setTimeout(function(e){e.remove()}.bind(null,el),5000);
+    }
+  }
+  var rs=document.querySelectorAll('.rsvp'),vd=$('verdict'),vt=$('verdictText'),rep=$('reply'),noBtn=document.querySelector('.rsvp[data-r="no"]'),yesBtn=document.querySelector('.rsvp[data-r="yes"]'),tries=0;
+  var guilt=["Are you sure? Sara spent hours on this ribbon.","Sara is already telling people you're coming. Reconsider.","Even the peach is disappointed in you."];
+  function select(b){rs.forEach(function(o){o.setAttribute('aria-pressed',o===b)})}
+  function nudge(){yesBtn.classList.remove('nudge');void yesBtn.offsetWidth;yesBtn.classList.add('nudge')}
+  function say(show,big,small){vd.classList.toggle('show',show);if(show){var s=vd.querySelector('svg');s.style.animation='none';void s.offsetWidth;s.style.animation=''}vt.textContent=big||'';rep.textContent=small||''}
+  yesBtn.addEventListener('click',function(){
+    select(yesBtn);noBtn.style.transform='';tries=0;
+    say(false,'',"Perfect. Now text Sara a yes so she actually knows. (This page can't message her.)");
+    rain('conf');
+  });
+  document.querySelector('.rsvp[data-r="maybe"]').addEventListener('click',function(){
+    select(this);noBtn.style.transform='';tries=0;
+    say(true,"Maybe? Thumbs down. This is a party, not a loan application. Pick a side.","Text Sara your final answer before Sunday.");
+    rain('thumb');nudge();
+  });
+  noBtn.classList.add('flee');
+  noBtn.addEventListener('click',function(){
+    if(tries<2&&!calm){
+      var dx=(Math.random()<.5?-1:1)*(30+Math.random()*50),dy=(Math.random()<.5?-1:1)*(30+Math.random()*30);
+      noBtn.style.transform='translate('+dx+'px,'+dy+'px)';
+      say(true,guilt[tries],'');
+      tries++;nudge();
+      return;
+    }
+    noBtn.style.transform='';tries=0;
+    select(noBtn);
+    say(true,"Wow. Cold. Sara will remember this, and so will the whole party.","Text her yourself to apologise.");
+    var c=$('col');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
+    rain('thumb');nudge();
+  });
+})();
+</script>
+</body>
+</html>
